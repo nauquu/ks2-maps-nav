@@ -24,6 +24,10 @@ lúc được (Android gộp các GATT client trên cùng một link BLE), thôn
 báo cả hai phía vẫn tới đủ. Không cần buộc dừng KS OS, không cần
 ngắt kết nối sau khi dùng.
 
+App tự kết nối khi bắt đầu dẫn đường và tự ngắt 30 giây sau khi
+thông báo dẫn đường của Maps biến mất (hoặc 20 giây sau chỉ dẫn
+"đến nơi"); nếu Maps đăng lại thông báo trong lúc chờ thì hủy ngắt.
+
 Nên tắt thông báo **Google Maps** trong KS OS (Thiết bị → Thông báo)
 để chỉ dẫn không bị trùng hai lần; KS OS vẫn lo thông báo app khác
 và đồng bộ sức khỏe như thường.

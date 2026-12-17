@@ -2,6 +2,8 @@ package com.nauquu.ks2nav
 
 import android.app.Notification
 import android.service.notification.NotificationListenerService
+import android.os.Handler
+import android.os.Looper
 import android.service.notification.StatusBarNotification
 
 /**
@@ -17,6 +19,8 @@ class NavListenerService : NotificationListenerService() {
         private const val MIN_INTERVAL_MS = 4_000L
     }
 
+    private val handler = Handler(Looper.getMainLooper())
+    private var disconnectTask: Runnable? = null
     private var lastKey = ""
     private var lastBucket = Int.MAX_VALUE
     private var lastSentAt = 0L
@@ -35,6 +39,7 @@ class NavListenerService : NotificationListenerService() {
             ex.getCharSequence(Notification.EXTRA_BIG_TEXT)?.toString(),
         ) ?: return
 
+        cancelAutoDisconnect()
         val key = "${cue.direction}|${cue.street}"
         val bucket = cue.distanceM?.let { d -> BUCKETS.count { d <= it } } ?: 0
         val now = System.currentTimeMillis()
@@ -54,12 +59,38 @@ class NavListenerService : NotificationListenerService() {
             (cue.distanceM ?: Int.MAX_VALUE) <= 150 -> 2
             else -> 1
         }
-        Ks2Controller.get(this).sendCue(cue.contact, cue.text, repeats)
+        val mgr = Ks2Controller.get(this)
+        if (mgr.state == Ks2BleManager.State.READY) {
+            mgr.sendCue(cue.contact, cue.text, repeats)
+        } else {
+            // Tu ket noi khi bat dau dan duong, gui chi dan sau khi san sang
+            LogBus.add("Tu ket noi Ks2...")
+            mgr.connect()
+            handler.postDelayed({ mgr.sendCue(cue.contact, cue.text, repeats) }, 4_000)
+        }
+        if (cue.direction == "Đến nơi") scheduleAutoDisconnect(20_000)
     }
 
     override fun onNotificationRemoved(sbn: StatusBarNotification) {
         if (sbn.packageName == MAPS_PACKAGE) {
             lastKey = ""; lastBucket = Int.MAX_VALUE
+            // Het dan duong: cho 30s (phong khi Maps dang doi tuyen) roi tu ngat
+            scheduleAutoDisconnect(30_000)
         }
+    }
+
+    private fun scheduleAutoDisconnect(delayMs: Long) {
+        cancelAutoDisconnect()
+        val task = Runnable {
+            LogBus.add("Tu ngat ket noi (het dan duong)")
+            Ks2Controller.get(this).disconnect()
+        }
+        disconnectTask = task
+        handler.postDelayed(task, delayMs)
+    }
+
+    private fun cancelAutoDisconnect() {
+        disconnectTask?.let { handler.removeCallbacks(it) }
+        disconnectTask = null
     }
 }
