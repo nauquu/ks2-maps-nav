@@ -45,8 +45,8 @@ class MainActivity : Activity() {
         statusView = label("Trạng thái: chưa kết nối")
         root.addView(statusView)
         root.addView(label(
-            "Lưu ý: phải buộc dừng KS OS (Cài đặt → Ứng dụng → KS OS → Buộc dừng) " +
-            "trước khi kết nối, vì KS OS giữ kết nối thì đồng hồ không quảng bá."
+            "Chạy song song được với KS OS. Nên tắt thông báo Google Maps " +
+            "trong KS OS để tránh trùng chỉ dẫn."
         ))
 
         root.addView(button("Kết nối Ks2") {

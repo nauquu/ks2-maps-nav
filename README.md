@@ -17,17 +17,16 @@ dẫn ngay ở màn hình đầu và rung như thông báo thường.
    app nền; nếu vẫn bị giết, vào Cài đặt → Pin → app này → chọn
    không hạn chế / cho chạy nền, và khóa app trong màn hình đa nhiệm.
 
-## Trước mỗi lần dùng: buộc dừng KS OS
+## Chạy song song với KS OS
 
-KS OS và app này tranh nhau một kết nối BLE duy nhất tới đồng hồ.
-KS OS đang giữ kết nối thì đồng hồ không quảng bá, app này không nối
-được. Trước khi bấm Kết nối:
+Đã kiểm chứng trên máy thật: app này và KS OS cùng kết nối Ks2 một
+lúc được (Android gộp các GATT client trên cùng một link BLE), thông
+báo cả hai phía vẫn tới đủ. Không cần buộc dừng KS OS, không cần
+ngắt kết nối sau khi dùng.
 
-- Cài đặt → Ứng dụng → **KS OS** → **Buộc dừng**.
-- (Không cần hủy ghép đôi; đồng hồ vẫn bond với điện thoại.)
-
-Muốn quay lại dùng KS OS (đồng bộ sức khỏe, mặt đồng hồ...): bấm
-**Ngắt kết nối** trong app này rồi mở KS OS như thường.
+Nên tắt thông báo **Google Maps** trong KS OS (Thiết bị → Thông báo)
+để chỉ dẫn không bị trùng hai lần; KS OS vẫn lo thông báo app khác
+và đồng bộ sức khỏe như thường.
 
 ## Dùng
 
@@ -55,7 +54,7 @@ Muốn quay lại dùng KS OS (đồng bộ sức khỏe, mặt đồng hồ...)
 
 ## Giới hạn đã biết
 
-- **Tranh kết nối với KS OS** như trên; hai app không dùng song song.
+- Chạy song song với KS OS được; nhớ tắt Maps trong KS OS tránh trùng.
 - Câu chỉ dẫn bị cắt ngắn có chủ đích: gói dài quá ngưỡng đồng hồ
   không hiển thị (đã đo trên máy thật), nên app giữ tổng gói nhỏ —
   câu liếc nhanh ở màn hình đầu, chi tiết rút gọn khi chạm.
